@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@color/surface">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MineServer"
+                    android:textColor="@color/text"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/statusText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="● Stopped"
+                    android:textColor="@color/danger"
+                    android:textSize="13sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/versionBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Java + Bedrock"
+                android:textColor="@color/accent"
+                android:textSize="12sp"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:background="@color/surface2" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/ipText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Local IP: -"
+            android:textColor="@color/textDim"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:background="@color/surface">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="8dp">
+            <Button android:id="@+id/tabDashboard" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="40dp" android:text="Dashboard" android:textColor="@color/accent" android:textSize="13sp" />
+            <Button android:id="@+id/tabConsole" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="40dp" android:text="Console" android:textColor="@color/textDim" android:textSize="13sp" />
+            <Button android:id="@+id/tabRoles" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="40dp" android:text="Roles" android:textColor="@color/textDim" android:textSize="13sp" />
+            <Button android:id="@+id/tabFiles" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="40dp" android:text="Plugins/Mods" android:textColor="@color/textDim" android:textSize="13sp" />
+            <Button android:id="@+id/tabSettings" style="?android:attr/buttonBarButtonStyle" android:layout_width="wrap_content" android:layout_height="40dp" android:text="Settings" android:textColor="@color/textDim" android:textSize="13sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- DASHBOARD -->
+        <ScrollView
+            android:id="@+id/panelDashboard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Server control" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:id="@+id/serverTypeLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Type: Java (Paper-compatible)" android:textColor="@color/textDim" android:textSize="13sp" android:layout_marginTop="4dp" />
+                <TextView android:id="@+id/serverDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Port: 25565 | Cracked: ON | Max players: 20" android:textColor="@color/textDim" android:textSize="13sp" android:layout_marginTop="4dp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp">
+                    <Button android:id="@+id/btnStart" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="START SERVER" android:textStyle="bold" android:textColor="#FFFFFF" android:backgroundTint="@color/primary" />
+                    <Space android:layout_width="10dp" android:layout_height="1dp" />
+                    <Button android:id="@+id/btnStop" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="STOP" android:textColor="#FFFFFF" android:backgroundTint="@color/danger" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnAutoSetup"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="AUTO-SETUP JAVA + BEDROCK (PAPER + GEYSER)"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#1565C0"
+                    android:layout_marginTop="12dp" />
+                <TextView
+                    android:id="@+id/downloadStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Auto-setup downloads the official Paper server plus Geyser &amp; Floodgate so Bedrock and cracked players can join together."
+                    android:textColor="@color/textDim"
+                    android:textSize="12sp"
+                    android:layout_marginTop="6dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quick setup" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="22dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1. Tap AUTO-SETUP (recommended) or manually import your server.jar / bedrock_server in the Plugins/Mods tab.\n2. Set owner username in Roles.\n3. Turn Cracked ON if you want non-premium players.\n4. Tap START SERVER.\n5. Java needs a Java runtime on device; see README." android:textColor="@color/textDim" android:textSize="13sp" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="How players connect" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="22dp" />
+                <TextView android:id="@+id/connectHelp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Java players: add server with your phone IP and port 25565.\nBedrock players: add server with your phone IP and port 19132.\nFor friends outside your Wi‑Fi, forward the port on your router or use a tunnel (e.g. playit.gg / Tailscale)." android:textColor="@color/textDim" android:textSize="13sp" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Notes" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold" android:layout_marginTop="22dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="• Java servers need a Java runtime on the device (or set a custom Java path in Settings). Paper/Purpur jars work great.\n• Bedrock needs the official bedrock_server binary for Android/your platform placed in the server folder and marked executable.\n• Keep the app open / battery unrestricted so Android doesn't kill the server.\n• Plugins go in plugins/ (Java). Mods go in mods/ (Fabric/Forge server jars)." android:textColor="@color/textDim" android:textSize="13sp" android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- CONSOLE -->
+        <LinearLayout
+            android:id="@+id/panelConsole"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ScrollView
+                android:id="@+id/consoleScroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@color/consoleBg"
+                android:padding="10dp"
+                android:fillViewport="true">
+                <TextView
+                    android:id="@+id/consoleText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Console ready.\n"
+                    android:textColor="@color/consoleText"
+                    android:textSize="12sp"
+                    android:typeface="monospace"
+                    android:textIsSelectable="true"
+                    android:lineSpacingExtra="2dp" />
+            </ScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="8dp"
+                android:background="@color/surface">
+                <EditText
+                    android:id="@+id/commandInput"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:hint="Server command..."
+                    android:textColor="@color/text"
+                    android:textColorHint="@color/textDim"
+                    android:background="@color/surface2"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:singleLine="true"
+                    android:imeOptions="actionSend"
+                    android:inputType="text" />
+                <Button
+                    android:id="@+id/btnSend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:layout_marginLeft="8dp"
+                    android:text="Send"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/primary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ROLES -->
+        <ScrollView
+            android:id="@+id/panelRoles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Owner / Admin" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="The owner gets OP level 4 (full admin). Add extra admins below (one username per line). These are applied to ops.json for Java servers." android:textColor="@color/textDim" android:textSize="13sp" android:layout_marginTop="4dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Owner username" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <EditText android:id="@+id/ownerInput" android:layout_width="match_parent" android:layout_height="44dp" android:hint="e.g. Steve" android:textColor="@color/text" android:textColorHint="@color/textDim" android:background="@color/surface2" android:paddingLeft="12dp" android:paddingRight="12dp" android:singleLine="true" android:layout_marginTop="4dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Extra admins (one per line)" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <EditText android:id="@+id/adminsInput" android:layout_width="match_parent" android:layout_height="120dp" android:hint="Alex\nNotch" android:gravity="top" android:textColor="@color/text" android:textColorHint="@color/textDim" android:background="@color/surface2" android:padding="12dp" android:inputType="textMultiLine" android:layout_marginTop="4dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Whitelist (optional, one per line)" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <EditText android:id="@+id/whitelistInput" android:layout_width="match_parent" android:layout_height="100dp" android:hint="Leave empty to allow anyone" android:gravity="top" android:textColor="@color/text" android:textColorHint="@color/textDim" android:background="@color/surface2" android:padding="12dp" android:inputType="textMultiLine" android:layout_marginTop="4dp" />
+
+                <CheckBox android:id="@+id/whitelistEnabled" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Enable whitelist" android:textColor="@color/text" android:layout_marginTop="8dp" />
+
+                <Button android:id="@+id/btnSaveRoles" android:layout_width="match_parent" android:layout_height="48dp" android:text="SAVE ROLES" android:textColor="#FFFFFF" android:backgroundTint="@color/primary" android:layout_marginTop="16dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tip: For Bedrock, use the console to run 'op &lt;name&gt;'. For cracked Java servers, ops are name-based." android:textColor="@color/textDim" android:textSize="12sp" android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- FILES / PLUGINS / MODS -->
+        <ScrollView
+            android:id="@+id/panelFiles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Plugins &amp; Mods" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:id="@+id/filesPathText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Server folder: -" android:textColor="@color/textDim" android:textSize="12sp" android:layout_marginTop="6dp" />
+
+                <Button android:id="@+id/btnOpenFolder" android:layout_width="match_parent" android:layout_height="48dp" android:text="OPEN SERVER FOLDER INFO" android:textColor="#FFFFFF" android:backgroundTint="@color/surface2" android:layout_marginTop="12dp" />
+                <Button android:id="@+id/btnImportPlugin" android:layout_width="match_parent" android:layout_height="48dp" android:text="IMPORT PLUGIN (.jar)" android:textColor="#FFFFFF" android:backgroundTint="@color/primary" android:layout_marginTop="10dp" />
+                <Button android:id="@+id/btnImportMod" android:layout_width="match_parent" android:layout_height="48dp" android:text="IMPORT MOD (.jar)" android:textColor="#FFFFFF" android:backgroundTint="@color/primary" android:layout_marginTop="10dp" />
+                <Button android:id="@+id/btnImportServer" android:layout_width="match_parent" android:layout_height="48dp" android:text="IMPORT SERVER JAR / BINARY" android:textColor="#FFFFFF" android:backgroundTint="#1565C0" android:layout_marginTop="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Installed plugins" android:textColor="@color/text" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="18dp" />
+                <TextView android:id="@+id/pluginsList" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="(none)" android:textColor="@color/textDim" android:textSize="12sp" android:typeface="monospace" android:layout_marginTop="6dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Installed mods" android:textColor="@color/text" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="18dp" />
+                <TextView android:id="@+id/modsList" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="(none)" android:textColor="@color/textDim" android:textSize="12sp" android:typeface="monospace" android:layout_marginTop="6dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Server files" android:textColor="@color/text" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="18dp" />
+                <TextView android:id="@+id/serverFilesList" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="(none)" android:textColor="@color/textDim" android:textSize="12sp" android:typeface="monospace" android:layout_marginTop="6dp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- SETTINGS -->
+        <ScrollView
+            android:id="@+id/panelSettings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Server settings" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Server type" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <RadioGroup android:id="@+id/typeGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp">
+                    <RadioButton android:id="@+id/typeJava" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Java" android:textColor="@color/text" android:checked="true" />
+                    <RadioButton android:id="@+id/typeBedrock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bedrock" android:textColor="@color/text" android:layout_marginLeft="20dp" />
+                </RadioGroup>
+
+                <CheckBox android:id="@+id/crackedCheck" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cracked / allow non-premium players (online-mode=false)" android:textColor="@color/text" android:checked="true" android:layout_marginTop="10dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Server name (MOTD)" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <EditText android:id="@+id/motdInput" android:layout_width="match_parent" android:layout_height="44dp" android:text="MineServer - Free Android Server" android:textColor="@color/text" android:textColorHint="@color/textDim" android:background="@color/surface2" android:paddingLeft="12dp" android:paddingRight="12dp" android:singleLine="true" android:layout_marginTop="4dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Port (Java default 25565, Bedrock 19132)" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <EditText android:id="@+id/portInput" android:layout_width="match_parent" android:layout_height="44dp" android:text="25565" android:inputType="number" android:textColor="@color/text" android:textColorHint="@color/textDim" android:background="@color/surface2" android:paddingLeft="12dp" android:paddingRight="12dp" android:singleLine="true" android:layout_marginTop="4dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Max players" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <EditText android:id="@+id/maxPlayersInput" android:layout_width="match_parent" android:layout_height="44dp" android:text="20" android:inputType="number" android:textColor="@color/text" android:textColorHint="@color/textDim" android:background="@color/surface2" android:paddingLeft="12dp" android:paddingRight="12dp" android:singleLine="true" android:layout_marginTop="4dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RAM (Java only, MB)" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <EditText android:id="@+id/ramInput" android:layout_width="match_parent" android:layout_height="44dp" android:text="1024" android:inputType="number" android:textColor="@color/text" android:textColorHint="@color/textDim" android:background="@color/surface2" android:paddingLeft="12dp" android:paddingRight="12dp" android:singleLine="true" android:layout_marginTop="4dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Java path (leave empty to auto-detect)" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <EditText android:id="@+id/javaPathInput" android:layout_width="match_parent" android:layout_height="44dp" android:hint="/usr/bin/java" android:textColor="@color/text" android:textColorHint="@color/textDim" android:background="@color/surface2" android:paddingLeft="12dp" android:paddingRight="12dp" android:singleLine="true" android:layout_marginTop="4dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Server JAR / binary filename (inside server folder)" android:textColor="@color/text" android:textSize="13sp" android:layout_marginTop="14dp" />
+                <EditText android:id="@+id/jarNameInput" android:layout_width="match_parent" android:layout_height="44dp" android:text="server.jar" android:textColor="@color/text" android:textColorHint="@color/textDim" android:background="@color/surface2" android:paddingLeft="12dp" android:paddingRight="12dp" android:singleLine="true" android:layout_marginTop="4dp" />
+
+                <Button android:id="@+id/btnSaveSettings" android:layout_width="match_parent" android:layout_height="48dp" android:text="SAVE SETTINGS" android:textColor="#FFFFFF" android:backgroundTint="@color/primary" android:layout_marginTop="18dp" />
+                <Button android:id="@+id/btnApplyProps" android:layout_width="match_parent" android:layout_height="48dp" android:text="APPLY TO server.properties" android:textColor="#FFFFFF" android:backgroundTint="@color/surface2" android:layout_marginTop="10dp" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+</LinearLayout>

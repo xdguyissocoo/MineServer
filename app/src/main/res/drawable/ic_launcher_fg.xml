@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- grass top -->
+    <path android:fillColor="#6AB04C" android:pathData="M24,34 h60 v16 h-60 z"/>
+    <!-- dirt block -->
+    <path android:fillColor="#8B5A2B" android:pathData="M24,50 h60 v34 h-60 z"/>
+    <!-- pixel detail -->
+    <path android:fillColor="#5A8F3A" android:pathData="M24,34 h8 v8 h-8 z M40,34 h8 v8 h-8 z M64,34 h8 v8 h-8 z M32,42 h8 v8 h-8 z M56,42 h8 v8 h-8 z M76,42 h8 v8 h-8 z"/>
+    <path android:fillColor="#6D4522" android:pathData="M30,58 h10 v8 h-10 z M54,60 h10 v8 h-10 z M68,72 h10 v8 h-10 z M36,74 h8 v6 h-8 z"/>
+    <path android:fillColor="#A06A3A" android:pathData="M44,54 h6 v6 h-6 z M74,56 h6 v6 h-6 z M28,70 h6 v6 h-6 z M56,76 h8 v6 h-8 z"/>
+    <!-- pickaxe hint -->
+    <path android:fillColor="#E0E0E0" android:pathData="M62,22 l10,10 l-4,4 l-10,-10 z"/>
+    <path android:fillColor="#C8A165" android:pathData="M48,40 l20,-20 l3,3 l-20,20 z"/>
+</vector>
